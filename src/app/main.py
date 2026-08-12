@@ -1,32 +1,11 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
+from app.api.v1.users import router as users_router
 
-from core.config import settings
+app = FastAPI(title="AI Backend API", version="0.1.0")
 
+# Include API Routers
+app.include_router(users_router, prefix="/api/v1")
 
-@asynccontextmanager
-async def lifespan(app:FastAPI):
-    print("Starting Enterprise RAG Engine....")
-    yield 
-    print("Shutting down Enterprise RAG Engine....")
-
-
-app=FastAPI(
-    title=settings.PROJECT_NAME,
-    openapi_url=f"{settings.API_V1_STR}/openapi.json",
-    description="FAST API backend for EnterPrise core RAG",
-    lifespan=lifespan
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.ALLOWED_HOSTS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers={"*"},
-)
-
-@app.get("/health",tags=["Health Check"])
-async def health_check():
-    return {"status":"healthy", "service":settings.PROJECT_NAME}
+@app.get("/")
+async def root():
+    return {"message": "AI Backend Service Running"}
