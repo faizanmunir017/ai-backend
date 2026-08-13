@@ -11,4 +11,6 @@ class Settings(BaseSettings):
     ALLOWED_HOSTS:list[str]=["*"]
     model_config=SettingsConfigDict(env_file=".env",extras="ignore")
 
+    SECRET_KEY: str
+
 settings=Settings()
