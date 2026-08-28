@@ -5,6 +5,7 @@ from sqlalchemy import pool
 from app.db.base import Base
 import asyncio
 import app.models.user
+import app.models.document
 from app.core.config import settings
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
